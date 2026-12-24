@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#180d24">
+<title>A Birthday Surprise for Nisa</title>
+<style>
+:root{--pink:#ff79ad;--rose:#ffb4ce;--gold:#f5d58a;--ink:#fff4f8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#55304f 0%,#24152f 48%,#100b1a 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffc4dc 1px,transparent 1px);background-size:83px 83px,137px 137px;background-position:0 0,30px 50px;opacity:.24}
+main{width:min(760px,calc(100% - 28px));margin:0 auto;padding:42px 0 35px;text-align:center;position:relative;z-index:1}
+.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(43px,9vw,78px);line-height:1.02;font-weight:400;margin:18px 0 10px;text-shadow:0 4px 30px #ff79ad55}
+h1 span{display:block;color:var(--rose);font-style:italic}
+.intro{font:14px/1.8 Arial,sans-serif;color:#e7cbd9;max-width:490px;margin:0 auto}
+.panel{margin:32px auto 0;padding:clamp(24px,5vw,42px);border:1px solid #ffffff24;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 24px 80px #0005;backdrop-filter:blur(12px)}
+.gift{font-size:90px;line-height:1.3;filter:drop-shadow(0 12px 20px #ff79ad55);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+.hint{font:12px Arial,sans-serif;letter-spacing:2px;color:#f4c8da;margin:10px 0 22px}
+button{border:0;border-radius:999px;padding:15px 24px;margin:7px 5px;cursor:pointer;background:linear-gradient(110deg,#ff8ab5,#d94f91);color:#fff;font:700 13px Arial,sans-serif;letter-spacing:.4px;box-shadow:0 8px 25px #ff5b9c40;transition:.2s}
+button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+button.secondary{background:#ffffff12;border:1px solid #ffffff35;box-shadow:none}
+.hidden{display:none!important}
+.reveal{animation:reveal .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.letter{margin:25px auto 0;padding:25px 22px;max-width:550px;text-align:left;border-radius:18px;background:#fff8f1;color:#64364d;box-shadow:0 14px 40px #0003}
+.letter .small{font:700 10px Arial,sans-serif;letter-spacing:3px;color:#bd6288;text-align:center}
+.letter h2{text-align:center;font-size:30px;font-weight:400;color:#9a3e6a;margin:13px 0}
+.letter p{font-size:17px;line-height:1.85;margin:12px 0}
+.signature{text-align:right!important;font-style:italic;color:#a84e77}
+.next{margin-top:18px}
+.final{margin:24px auto 0;font-size:clamp(20px,4vw,29px);line-height:1.6;color:#ffd5e4}
+footer{font:10px Arial,sans-serif;letter-spacing:2px;color:#b99aaa;margin-top:32px}
+#toast{min-height:22px;color:var(--gold);font:12px Arial,sans-serif;margin-top:10px}
+.float{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:rise 5s linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:480px){main{padding-top:30px}.panel{padding:25px 17px}.gift{font-size:75px}.letter p{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">A little magic, made just for you</div>
+  <h1>Happy Birthday <span>Nisa Vabi ♡</span></h1>
+  <p class="intro">Some wishes are too special to reveal all at once… so I made you a little surprise. Take your time and open each secret. ✨</p>
+
+  <section class="panel">
+    <div id="stage1" class="reveal">
+      <div class="gift" aria-hidden="true">🎁</div>
+      <div class="hint">YOU HAVE A SECRET PRESENT</div>
+      <p class="intro">Nisa Vabi, there's something inside this gift box that I want you to see.</p>
+      <button id="openGift">Open your gift 🎀</button>
+    </div>
+
+    <div id="stage2" class="hidden">
+      <div class="gift">💌</div>
+      <div class="hint">A LITTLE NOTE, FROM THE HEART</div>
+      <h2 style="font-weight:400;font-size:29px;color:#ffd0e1">One wish just for you…</h2>
+      <p class="intro">Before the big surprise, here's a little message. Ready to read it?</p>
+      <button id="openLetter">Unlock your hidden wish 🔐</button>
+    </div>
+
+    <div id="letter" class="letter hidden">
+      <div class="small">A SECRET BIRTHDAY LETTER</div>
+      <h2>Dear Nisa Vabi,</h2>
+      <p>May your days always be filled with the kind of happiness that makes your heart smile. May every new morning bring fresh hope, every challenge make you stronger, and every little moment give you a reason to be grateful.</p>
+      <p>You are a precious part of our family. I hope life gives you endless love, good health, peace, and beautiful memories. Never stop smiling and shining. 💗</p>
+      <p class="signature">With lots of love & warm wishes ♡</p>
+      <div style="text-align:center"><button id="lastSurprise">There's one more surprise… ✨</button></div>
+    </div>
+
+    <div id="stage3" class="hidden">
+      <div class="gift">🎂</div>
+      <div class="hint">YOUR FINAL BIRTHDAY SURPRISE</div>
+      <div class="final">Nisa Vabi, you deserve all the beautiful things this world has to offer. Happy Birthday! 💖</div>
+      <p class="intro" style="margin-top:15px">May this year be your happiest chapter yet.</p>
+      <button id="celebrate">Make it sparkle! 🎉</button>
+      <button class="secondary" id="restart">Watch the surprise again ↻</button>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+  </section>
+  <footer>CREATED WITH LOVE • A SPECIAL DAY FOR NISA</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){$(id).classList.remove('hidden');$(id).classList.add('reveal')}
+function hide(id){$(id).classList.add('hidden')}
+$('openGift').onclick=()=>{hide('stage1');show('stage2');hearts(14)};
+$('openLetter').onclick=()=>{hide('stage2');show('letter');hearts(18)};
+$('lastSurprise').onclick=()=>{hide('letter');show('stage3');hearts(24)};
+$('celebrate').onclick=()=>{hearts(65);$('toast').textContent='Sending Nisa Vabi a sky full of birthday wishes! 💗'};
+$('restart').onclick=()=>{['stage2','letter','stage3'].forEach(hide);show('stage1');$('toast').textContent='Your surprise is ready again 🎁'};
+function hearts(n){const icons=['💗','💕','✨','🌸','💖','🎊'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='float';e.textContent=icons[Math.floor(Math.random()*icons.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(15+Math.random()*19)+'px';e.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+</script>
+</body>
+</html>
